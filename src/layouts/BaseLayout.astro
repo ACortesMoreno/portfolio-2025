@@ -7,9 +7,11 @@ export interface Props {
   title: string;
   description: string;
   canonical?: string;
+  image?: string;
 }
 
-const { title, description, canonical } = Astro.props;
+const { title, description, canonical, image } = Astro.props;
+const url = canonical ?? `https://lacrima.dev${Astro.url.pathname}`;
 ---
 
 <!doctype html>
@@ -26,8 +28,14 @@ const { title, description, canonical } = Astro.props;
       rel="stylesheet"
     />
 
-    <link rel="canonical" href={canonical ?? `https://lacrima.dev${Astro.url.pathname}`} />
+    <link rel="canonical" href={url} />
     <title>{title}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {image && <meta property="og:image" content={`https://lacrima.dev${image}`} />}
+    {image && <meta name="twitter:card" content="summary_large_image" />}
   </head>
   <body>
     <slot />

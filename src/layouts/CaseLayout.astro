@@ -5,7 +5,7 @@ import "../styles/casos.css";
 const { frontmatter } = Astro.props;
 ---
 
-<BaseLayout title={`${frontmatter.title} · Alejandro Cortés`} description={frontmatter.description}>
+<BaseLayout title={`${frontmatter.title} · Alejandro Cortés`} description={frontmatter.description} image="/assets/og/casos.png">
   <main class="caso">
     <nav class="caso-nav"><a href="/casos/">← Casos técnicos</a> · <a href="/">lacrima.dev</a></nav>
     <header class="caso-head">
