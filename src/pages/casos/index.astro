@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/casos.css";
+
+const casos = [
+  {
+    href: "/casos/planes-con-ia/",
+    title: "Un plan alimentario semanal con IA que no se cobra dos veces",
+    text: "Planes generados con IA entre dos servicios: pedidos idempotentes, leases en PostgreSQL, un presupuesto por usuario y una segunda lectura de cada receta.",
+  },
+  {
+    href: "/casos/pagos-en-varias-monedas/",
+    title: "Cobrar en la moneda de cada país con Stripe",
+    text: "Suscripciones en casi 30 países: un precio con varias monedas, de dónde sale el país de cada cliente y tests con eventos reales de Stripe.",
+  },
+  {
+    href: "/casos/calculos-en-el-servidor/",
+    title: "Por qué en Nutriplo el navegador no calcula nada",
+    text: "El motor clínico se ejecuta solo en el servidor: licencias, un único resultado para la app, el PDF y la web, y una comprobación en CI.",
+  },
+];
+---
+
+<BaseLayout
+  title="Casos técnicos · Alejandro Cortés"
+  description="Decisiones técnicas reales de Nutriplo y Nutritools, dos SaaS en producción: qué problema había, qué opciones barajé y qué elegí."
+>
+  <main class="caso">
+    <nav class="caso-nav"><a href="/">← lacrima.dev</a></nav>
+    <header class="caso-head">
+      <h1>Casos técnicos</h1>
+      <p>
+        Decisiones reales de Nutriplo y Nutritools, dos SaaS en producción con clientes de pago. El código es privado; aquí
+        cuento qué problema había, qué opciones barajé, qué elegí y lo que costó.
+      </p>
+    </header>
+    <ul class="casos-lista">
+      {casos.map((c) => (
+        <li>
+          <a href={c.href}>
+            <h2>{c.title}</h2>
+            <p>{c.text}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </main>
+</BaseLayout>

@@ -1,0 +1,51 @@
+.caso {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+  line-height: 1.7;
+  font-size: 1.0625rem;
+}
+.caso-nav { margin-bottom: 2rem; font-size: 0.9rem; font-family: "Open Sans", sans-serif; }
+.caso, .caso a, .caso p, .caso li { font-family: "Open Sans", sans-serif; }
+.caso-nav a { color: #8fb5ff; text-decoration: none; }
+.caso-nav a:hover { text-decoration: underline; }
+.caso-head {
+  padding: 1.5rem 1.25rem;
+  margin-bottom: 2rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gradient-left), var(--gradient-background-right));
+}
+.caso-head h1 { font-family: "Montserrat", sans-serif; font-size: 1.9rem; line-height: 1.25; margin: 0 0 0.5rem; }
+.caso-head p { margin: 0; color: #c9d4ea; font-size: 0.95rem; }
+.caso-body {
+  background-color: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(20px);
+  padding: 1.5rem 1.5rem 2rem;
+  border-radius: 2px;
+}
+.caso-body h2 { font-family: "Montserrat", sans-serif; font-size: 1.3rem; margin: 2.2rem 0 0.6rem; }
+.caso-body h2:first-child { margin-top: 0.5rem; }
+.caso-body p, .caso-body ul { margin: 0 0 1rem; color: #e8ecf5; }
+.caso-body ul { padding-left: 1.25rem; }
+.caso-body li { margin-bottom: 0.5rem; }
+.caso-body strong { color: #ffffff; }
+.caso-body a { color: #8fb5ff; }
+.caso-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88em;
+  background: rgba(143, 181, 255, 0.12);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+.caso-foot { margin-top: 2rem; font-size: 0.95rem; color: #c9d4ea; }
+.caso-foot a { color: #8fb5ff; }
+.casos-lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.casos-lista a { display: block; padding: 1.25rem; border-radius: 2px; background: rgba(0, 0, 0, 0.35); color: white; text-decoration: none; }
+.casos-lista a:hover { background: rgba(12, 85, 241, 0.25); }
+.casos-lista h2 { font-family: "Montserrat", sans-serif; font-size: 1.15rem; margin: 0 0 0.4rem; }
+.casos-lista p { margin: 0; color: #c9d4ea; font-size: 0.95rem; line-height: 1.5; }
+@media (max-width: 600px) {
+  .caso { padding: 1.25rem 1rem 3rem; font-size: 1rem; }
+  .caso-head h1 { font-size: 1.5rem; }
+  .caso-body { padding: 1.25rem 1rem 1.5rem; }
+}

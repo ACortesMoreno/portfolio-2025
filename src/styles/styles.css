@@ -330,6 +330,15 @@ aside {
   margin-left: 1rem;
 }
 
+.profile-projects header h2 a {
+  color: white;
+  text-decoration: none;
+}
+
+.profile-projects header h2 a:hover {
+  text-decoration: underline;
+}
+
 .project-container {
   padding: 0 0.5rem;
 }

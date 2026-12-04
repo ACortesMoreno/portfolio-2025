@@ -1,0 +1,23 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+import "../styles/casos.css";
+
+const { frontmatter } = Astro.props;
+---
+
+<BaseLayout title={`${frontmatter.title} · Alejandro Cortés`} description={frontmatter.description}>
+  <main class="caso">
+    <nav class="caso-nav"><a href="/casos/">← Casos técnicos</a> · <a href="/">lacrima.dev</a></nav>
+    <header class="caso-head">
+      <h1>{frontmatter.title}</h1>
+      <p>Alejandro Cortés · {frontmatter.date}</p>
+    </header>
+    <article class="caso-body">
+      <slot />
+    </article>
+    <p class="caso-foot">
+      ¿Quieres hablar de esto? <a href="mailto:contact@lacrima.dev">contact@lacrima.dev</a> ·
+      <a href="https://www.linkedin.com/in/alejandro-cort%C3%A9s-moreno/">LinkedIn</a>
+    </p>
+  </main>
+</BaseLayout>
