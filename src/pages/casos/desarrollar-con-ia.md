@@ -4,57 +4,52 @@ title: "Cómo desarrollo con IA sin perder el control del código"
 description: "Reglas en el repositorio, comprobaciones de CI que rompen el build y lo que no delego: así trabajo a diario con un asistente de código en dos SaaS en producción."
 date: "diciembre de 2026"
 ---
-Nutriplo y Nutritools los he construido trabajando a diario con un asistente de código (Claude). No lo escondo: desde octubre de 2026,
-casi 9 de cada 10 commits del monorepo llevan su firma como coautor. Lo que me interesa contar es lo otro: qué hago
-yo para que eso no acabe en un código que nadie entiende ni controla.
 
-## Las reglas viven en el repositorio
+Trabajo a diario con un asistente de código, Claude. Desde octubre de 2026, casi 9 de cada 10 commits del monorepo de Nutriplo y
+Nutritools lo llevan como coautor. No me parece algo que haya que esconder. Lo que me parece interesante es qué hago para que ese
+código siga siendo mío: que lo entienda, que cumpla las reglas del proyecto y que nada delicado llegue a producción sin pasar
+por mí.
 
-La IA no recuerda lo que le dije la semana pasada. Así que todo lo que tiene que respetar siempre está escrito en el propio repo:
-un `AGENTS.md` con la estructura y las reglas que no se negocian, un mapa de paquetes con quién puede importar a quién, y guías
-por tema que se cargan solo cuando hacen falta (cómo se prueba, cómo se despliega, cómo se nombran los errores de la API).
+## El repositorio se acuerda por la IA
 
-Algunas de esas reglas:
-- Cada cambio va con sus tests, en cada capa que toca. Un arreglo empieza por un test que falla sin él.
-- Los tests no usan red, ni la hora real, ni azar: o son reproducibles o no sirven.
-- Cambiar un paquete compartido obliga a pasar los tipos y los tests de las dos apps.
-- Renombrar algo que ya está guardado en las evaluaciones de los pacientes exige su migración de datos en el mismo cambio.
+La IA no recuerda lo que le dije la semana pasada, así que todo lo que tiene que respetar está escrito en el propio repo. Hay un
+`AGENTS.md` con la estructura y las reglas que no se tocan, un mapa de qué paquete puede importar a cuál, y guías por tema (cómo
+se prueba, cómo se despliega, cómo se nombran los errores de la API) que solo se cargan cuando hacen falta.
 
-## Lo que no se deja a la buena voluntad, lo comprueba el CI
+Algunas reglas son de sentido común y aun así conviene escribirlas. Cada cambio va con sus tests en cada capa que toca, y un
+arreglo empieza por un test que falla sin él. Los tests no usan red, ni la hora real, ni azar, porque si no se pueden repetir no
+sirven. Si cambias un paquete compartido, tienen que pasar los tipos y los tests de las dos apps. Y si renombras algo que ya está
+guardado en las evaluaciones de los pacientes, la migración de datos va en el mismo cambio.
 
-Una regla escrita se puede saltar sin querer, también la IA. Por eso las importantes tienen una comprobación que rompe el build:
-- `deps:check`: cada paquete solo importa lo que declara.
-- `layers:check`: el motor clínico no importa nada; el código del navegador nunca importa código de servidor (lo conté en el [caso
-  de los cálculos en el servidor](/casos/calculos-en-el-servidor/)).
-- Lint, tipos y validación del esquema de Prisma.
-- Cobertura de tests con umbral: si baja, falla. El umbral solo puede subir.
-- Pruebas de extremo a extremo con Playwright contra un PostgreSQL de usar y tirar.
+## Lo que importa, lo para el CI
 
-Con eso, que el código lo escriba yo o la IA da igual: lo que no cumple, no entra.
+Una regla escrita se puede saltar sin querer, y la IA también se la salta. Por eso las importantes tienen una comprobación que
+rompe el build. `deps:check` mira que cada paquete importe solo lo que declara. `layers:check` impide que el motor clínico
+importe nada y que el código del navegador importe código de servidor (lo cuento en el
+[caso de los cálculos en el servidor](/casos/calculos-en-el-servidor/)). Luego van el lint, los tipos y la validación del esquema
+de Prisma, una cobertura mínima de tests que solo puede subir, y pruebas de extremo a extremo con Playwright contra un PostgreSQL
+que se crea y se tira en cada ejecución.
 
-## Qué no delego
+Con eso me da igual quién haya escrito el código: si no cumple, no entra.
 
-- **Qué se construye y cómo encaja.** La arquitectura, los límites entre paquetes y qué datos se guardan los decido yo.
-- **Revisar lo delicado.** Lo que toca pagos, datos de pacientes o migraciones no sale a producción sin que yo lo lea y lo pruebe.
-- **Lo que no se puede deshacer.** Despliegues, migraciones que borran columnas y cualquier cosa con dinero de por medio.
+## Lo que decido yo
 
-## Usar la IA también para buscar fallos
+Qué se construye y cómo encaja lo decido yo: la arquitectura, los límites entre paquetes y qué datos se guardan. Todo lo que toca
+pagos, datos de pacientes o migraciones lo leo y lo pruebo antes de que salga. Y lo que no tiene vuelta atrás, como un despliegue,
+una migración que borra columnas o cualquier cosa con dinero de por medio, no se lo dejo hacer sola.
 
-En noviembre le pedí una auditoría completa de las dos apps y del catálogo: errores, fallos de lógica y seguridad. Salieron cosas
-serias que ningún test cubría: una segunda pestaña podía crear otra suscripción de pago encima de la primera; una suscripción que
-Stripe había terminado antes de tiempo seguía dando acceso; una sola petición mal formada podía bloquear la API de gráficas.
-Cada arreglo llevó su test, y lo que necesitaba una decisión de producto quedó apuntado para decidirlo yo, en vez de
-arreglarse a ciegas.
+También la uso para buscar fallos, no solo para escribir. En noviembre le pedí una auditoría de las dos apps y del catálogo:
+errores, lógica y seguridad. Salieron cosas serias que ningún test cubría. Una segunda pestaña podía crear otra suscripción de
+pago encima de la primera, una suscripción que Stripe había terminado antes de tiempo seguía dando acceso y una sola petición mal
+formada podía bloquear la API de gráficas. Cada arreglo llevó su test, y lo que pedía una decisión de producto lo apunté para
+decidirlo yo en vez de arreglarlo a ciegas.
 
-## Lo que costó
+## Lo que me ha enseñado
 
-- **Escribir las reglas lleva tiempo**, y hay que mantenerlas: una regla desfasada es peor que ninguna.
-- **La IA tiende a añadir de más.** Abstracciones que nadie pidió, dependencias nuevas, archivos de sobra. Tengo instrucciones
-  explícitas en contra (lo más simple que funcione, nada «por si acaso») y aun así hay que vigilarlo en cada revisión.
-- **Hay que saber más, no menos.** Para revisar bien un cambio en pagos o en concurrencia tienes que entenderlo mejor que si lo
-  hubieras escrito tú.
+Escribir y mantener las reglas lleva su tiempo, y una regla desfasada hace más daño que no tenerla. La IA tiende a poner de más:
+abstracciones que nadie ha pedido, dependencias nuevas, archivos que sobran. Tengo instrucciones en contra (lo más simple que
+funcione, nada «por si acaso») y aun así lo reviso en cada cambio. Y para revisar bien un cambio en pagos o en concurrencia tienes
+que entenderlo mejor que si lo hubieras escrito tú. Trabajar así no me ha hecho saber menos; me obliga a saber más.
 
-## Lo que haría distinto
-
-Escribir las reglas y las comprobaciones del CI antes de pedirle la primera línea de código. Al principio las fui añadiendo
-después de cada susto, y el código de esa época es el que más he tenido que rehacer.
+Al principio fui añadiendo reglas y comprobaciones después de cada susto, y el código de esa época es el que más he tenido que
+rehacer. Hoy las escribiría antes de pedirle la primera línea.
